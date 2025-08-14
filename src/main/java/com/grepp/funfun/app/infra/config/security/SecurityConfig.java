@@ -54,6 +54,9 @@ public class SecurityConfig {
             .logout(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(
                 (requests) -> requests
+                    // 옵션 열어주기
+                    .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
                     .requestMatchers("/favicon.ico", "/img/**", "/js/**", "/css/**").permitAll()
                     // 스웨거
                     .requestMatchers("/", "/error", "/.well-known/**", "/swagger-ui/**", "/swagger-ui.html/**", "/v3/**").permitAll()
